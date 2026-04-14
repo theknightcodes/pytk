@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pytk"
+version = "0.1.0"
+description = "PyTK — Python Token Killer. Reduces LLM token usage by 60-90% on dev commands."
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.12",
+    "rich>=13",
+]
+
+[project.scripts]
+pytk = "pytk.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pytk"]

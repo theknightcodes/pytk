@@ -1,0 +1,4 @@
+[filter]
+strip_ansi = true
+max_lines  = 30
+on_empty   = "No branches found."

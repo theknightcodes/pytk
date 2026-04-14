@@ -1,0 +1,5 @@
+[filter]
+strip_ansi        = true
+tail_lines        = 30
+truncate_lines_at = 200
+on_empty          = "No log output."

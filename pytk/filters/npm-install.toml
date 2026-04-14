@@ -1,0 +1,17 @@
+[filter]
+strip_ansi           = true
+# Strip all the noise — deprecation warnings, progress, audit boilerplate
+strip_lines_matching = "^(npm warn|npm notice|npm WARN|Downloading|Fetching|Resolving|audited [0-9]|found 0 vulnerabilities|run `npm fund`|\\s*$)|[0-9]+ packages are looking for funding"
+# Keep only the meaningful result lines
+keep_lines_matching  = "(added|removed|changed|updated|packages|ERROR|error|vulnerabilities|[1-9][0-9]* vulnerabilities)"
+on_empty             = "✓ npm install completed — no issues."
+
+[[tests]]
+name   = "strips noise, keeps added packages summary"
+input  = "npm warn deprecated inflight@1.0.6: not supported\nnpm warn deprecated glob@7.2.3: no longer supported\n\nadded 237 packages, and audited 238 packages in 8s\n\n35 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+output = "added 237 packages, and audited 238 packages in 8s"
+
+[[tests]]
+name   = "keeps vulnerability warning"
+input  = "npm warn deprecated pkg@1.0\nadded 50 packages\nfound 3 vulnerabilities (1 moderate, 2 high)"
+output = "added 50 packages\nfound 3 vulnerabilities (1 moderate, 2 high)"

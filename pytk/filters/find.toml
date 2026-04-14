@@ -1,0 +1,10 @@
+[filter]
+strip_ansi           = true
+strip_lines_matching = "^\\./(\\.git|__pycache__|node_modules|\\.pytest_cache|\\.mypy_cache|\\.ruff_cache)"
+max_lines            = 100
+on_empty             = "No files found."
+
+[[tests]]
+name   = "strips .git and pycache paths"
+input  = "./.git/config\n./__pycache__/main.cpython-311.pyc\n./src/main.py"
+output = "./src/main.py"

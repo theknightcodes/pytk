@@ -1,0 +1,10 @@
+[filter]
+strip_ansi           = true
+strip_lines_matching = "^(Collecting|Downloading|Using cached|Obtaining|Preparing metadata|Building|Installing build|Getting requirements|Requirement already)"
+keep_lines_matching  = "(Successfully installed|Successfully uninstalled|ERROR|WARNING|already satisfied)"
+on_empty             = "✓ All packages already satisfied."
+
+[[tests]]
+name   = "keeps only result line"
+input  = "Collecting requests\nDownloading requests-2.28.0.tar.gz\nSuccessfully installed requests-2.28.0"
+output = "Successfully installed requests-2.28.0"

@@ -1,0 +1,10 @@
+[filter]
+strip_ansi           = true
+strip_lines_matching = "^total "
+max_lines            = 50
+on_empty             = "Empty directory."
+
+[[tests]]
+name   = "strips total line"
+input  = "total 48\ndrwxr-xr-x  5 user staff  160 Apr 13 10:00 .\n-rw-r--r--  1 user staff 1234 Apr 13 10:00 main.py"
+output = "drwxr-xr-x  5 user staff  160 Apr 13 10:00 .\n-rw-r--r--  1 user staff 1234 Apr 13 10:00 main.py"

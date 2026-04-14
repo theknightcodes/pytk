@@ -1,0 +1,15 @@
+[filter]
+strip_ansi           = true
+strip_lines_matching = "^(nothing to commit|working tree clean|Your branch is up to date|On branch|no changes added)"
+max_lines            = 40
+on_empty             = "✓ Working tree clean — nothing to commit."
+
+[[tests]]
+name   = "clean working tree"
+input  = "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean"
+output = "✓ Working tree clean — nothing to commit."
+
+[[tests]]
+name   = "shows modified files"
+input  = "On branch main\nChanges not staged for commit:\n\tmodified:   src/main.py"
+output = "Changes not staged for commit:\n\tmodified:   src/main.py"

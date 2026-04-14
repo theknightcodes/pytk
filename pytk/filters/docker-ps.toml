@@ -1,0 +1,10 @@
+[filter]
+strip_ansi        = true
+truncate_lines_at = 120
+max_lines         = 25
+on_empty          = "No running containers."
+
+[[tests]]
+name   = "truncates wide lines"
+input  = "CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS          PORTS                    NAMES\nabc123456789   nginx     \"/docker-entrypoint.…\"   2 hours ago     Up 2 hours      0.0.0.0:80->80/tcp       webserver"
+output = "CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS          PORTS                    NAMES\nabc123456789   nginx     \"/docker-entrypoint.…\"   2 hours ago     Up 2 hours      0.0.0.0:80->80/tcp       webserver"

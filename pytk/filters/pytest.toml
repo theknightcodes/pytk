@@ -1,0 +1,24 @@
+[filter]
+strip_ansi           = true
+# Strip all passing test lines (both -v format "path PASSED [ 1%]" and plain "PASSED")
+# Also strip noisy pytest header/separator lines
+strip_lines_matching = "\\bPASSED\\b|^(collecting|platform|rootdir|cachedir|configfile|plugins|testpaths|={3,}|_{3,}|\\s*$)"
+# After stripping passes, keep only failure/error signal lines
+keep_lines_matching  = "(FAILED|ERROR|short test summary|warnings summary|ERRORS|assert|AssertionError|TypeError|ValueError|RuntimeError|\\bE\\s)"
+head_lines           = 80
+on_empty             = "✓ All tests passed — no failures."
+
+[[tests]]
+name   = "strips passing -v lines, keeps failures"
+input  = "tests/test_foo.py::test_one PASSED          [  1%]\nFAILED tests/test_bar.py::test_two - AssertionError\ntests/test_baz.py::test_three PASSED          [  3%]"
+output = "FAILED tests/test_bar.py::test_two - AssertionError"
+
+[[tests]]
+name   = "all passing returns empty message"
+input  = "tests/test_foo.py::test_one PASSED          [  1%]\ntests/test_bar.py::test_two PASSED          [  2%]"
+output = "✓ All tests passed — no failures."
+
+[[tests]]
+name   = "keeps assertion error detail"
+input  = "tests/test_x.py::test_y FAILED          [ 50%]\n  assert 1 == 2\n  AssertionError"
+output = "tests/test_x.py::test_y FAILED          [ 50%]\n  assert 1 == 2\n  AssertionError"

@@ -1,0 +1,4 @@
+[filter]
+strip_ansi        = true
+max_lines         = 50
+on_empty          = "✓ No ruff issues found."

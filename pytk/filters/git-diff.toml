@@ -1,0 +1,16 @@
+[filter]
+strip_ansi           = true
+# Strip redundant git diff metadata headers — the LLM only needs the actual changes
+strip_lines_matching = "^(diff --git|index [0-9a-f]|--- a/|\\+\\+\\+ b/|similarity index|rename from|rename to|Binary files|new file mode|deleted file mode|old mode|new mode)"
+max_lines            = 150
+on_empty             = "✓ No diff — files are identical."
+
+[[tests]]
+name   = "strips all metadata headers, keeps hunk + changes"
+input  = "diff --git a/src/main.py b/src/main.py\nindex abc123..def456 100644\n--- a/src/main.py\n+++ b/src/main.py\n@@ -1,3 +1,4 @@\n import os\n+import sys\n-import re"
+output = "@@ -1,3 +1,4 @@\n import os\n+import sys\n-import re"
+
+[[tests]]
+name   = "keeps context and change lines"
+input  = "--- a/foo.py\n+++ b/foo.py\n @@ -5,2 +5,3 @@\n ctx line\n+new line\n-old line"
+output = " @@ -5,2 +5,3 @@\n ctx line\n+new line\n-old line"

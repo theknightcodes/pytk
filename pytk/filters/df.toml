@@ -1,0 +1,4 @@
+[filter]
+strip_ansi           = true
+strip_lines_matching = "^(map |devfs|/dev/loop)"
+max_lines            = 15

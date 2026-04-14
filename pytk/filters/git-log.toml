@@ -1,0 +1,10 @@
+[filter]
+strip_ansi        = true
+truncate_lines_at = 100
+max_lines         = 25
+on_empty          = "No commits found."
+
+[[tests]]
+name   = "truncates long commit messages"
+input  = "abc1234 Fix a very long bug description that goes on and on and on and eventually becomes too long for the LLM to care about"
+output = "abc1234 Fix a very long bug description that goes on and on and on and eventually becomes too long f …"
